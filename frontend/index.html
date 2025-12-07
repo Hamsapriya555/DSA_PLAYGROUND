@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DSA Playlist Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- header image removed (now used as page background in style.css) -->
+  <div class="section">
+    <h1>Problem 1: Undo Playlist</h1>
+
+    <h3>Current Playlist</h3>
+    <ul id="playlist"></ul>
+
+    <input id="song" placeholder="Song name" />
+    <input id="pos" type="number" placeholder="Position" />
+    <button onclick="addSong()">Add</button><br>
+
+    <input id="del" type="number" placeholder="Delete index" />
+    <button onclick="removeSong()">Delete</button><br>
+
+    <input id="from" type="number" placeholder="Move From" />
+    <input id="to" type="number" placeholder="Move To" />
+    <button onclick="moveSong()">Move</button><br>
+
+    <input id="undo" type="number" value="1" />
+    <button onclick="undoAction()">Undo</button>
+
+    <h3>Undo Logs</h3>
+    <ul id="logs"></ul>
+  </div>
+
+  <div class="section">
+    <h1>Problem 2: Shuffle Playlist</h1>
+    <p>No same artist should repeat next!</p>
+
+    <h3>Songs</h3>
+    <ul id="shuffleSongs"></ul>
+
+    <input id="shuffleTitle" placeholder="Title" />
+    <input id="shuffleArtist" placeholder="Artist" />
+    <button onclick="addShuffleSong()">Add Song</button><br>
+
+    <button onclick="runShuffle()">Shuffle Now</button>
+
+    <h3>Shuffled Result</h3>
+    <ul id="shuffleResult"></ul>
+
+    <h3>Artists Count</h3>
+    <ul id="artistCounts"></ul>
+  </div>
+
+  <div class="section">
+    <h1>Problem 3: Playlist Tree</h1>
+    <p>Genre ➝ Subgenre ➝ Mood ➝ Artist ➝ Song</p>
+
+    <input id="treeTitle" placeholder="Title" />
+    <input id="treeGenre" placeholder="Genre" />
+    <input id="treeSubgenre" placeholder="Subgenre" />
+    <input id="treeMood" placeholder="Mood" />
+    <input id="treeArtist" placeholder="Artist" />
+    <button onclick="addTreeSong()">Add to Tree</button>
+
+    <h3>Tree</h3>
+    <div id="treeRoot"></div>
+
+    <h3>Traversal</h3>
+    <button onclick="runTreeTraversal('dfs')">DFS</button>
+    <button onclick="runTreeTraversal('bfs')">BFS</button>
+    <ul id="treeTraversal"></ul>
+  </div>
+
+  <div class="section">
+    <h1>Problem 4: Smart Recommendations</h1>
+    <p>Recommend similar songs not played recently</p>
+
+    <h3>Library</h3>
+    <ul id="recSongs"></ul>
+
+    <input id="recTitle" placeholder="Title" />
+    <input id="recGenre" placeholder="Genre" />
+    <input id="recDuration" type="number" placeholder="Seconds" />
+    <input id="recBpm" type="number" placeholder="BPM" />
+    <button onclick="addRecSong()">Add to Library</button>
+
+    <h3>Play History</h3>
+    <ul id="recHistory"></ul>
+    <input id="playTitle" placeholder="Song Title" />
+    <button onclick="playSong()">Mark Played</button>
+
+    <h3>Get Recommendations</h3>
+    <input id="baseTitle" placeholder="Base song" />
+    <input id="windowSize" type="number" value="5" />
+    <button onclick="getRecommendations()">Recommend</button>
+
+    <ul id="recResults"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
